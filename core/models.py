@@ -331,7 +331,7 @@ class Story(models.Model):
     short = models.TextField(help_text="Ringkasan pendek yang muncul di kartu depan")
     deskripsi = models.TextField(verbose_name="Isi Cerita Lengkap")
     views_count = models.PositiveIntegerField(default=0, verbose_name="Jumlah Tayangan")
-    gambar = models.ImageField(upload_to='stories/', verbose_name="Foto Cerita")
+    gambar = models.ImageField(upload_to='stories/', blank=True, null=True, verbose_name="Foto Cerita")
     project = models.ForeignKey(Project, on_delete=models.SET_NULL, null=True, blank=True, related_name='stories')
 
     class Meta:
@@ -380,7 +380,7 @@ class Article(models.Model):
     short = models.TextField(help_text="Ringkasan pendek artikel")
     deskripsi = models.TextField(verbose_name="Konten Artikel Lengkap")
     views_count = models.PositiveIntegerField(default=0, verbose_name="Jumlah Tayangan")
-    gambar = models.ImageField(upload_to='articles/', verbose_name="Foto Utama Artikel")
+    gambar = models.ImageField(upload_to='articles/', blank=True, null=True, verbose_name="Foto Utama Artikel")
 
     class Meta:
         verbose_name_plural = "Artikel & Wawasan Teknis"

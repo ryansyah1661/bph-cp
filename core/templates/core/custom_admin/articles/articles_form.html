@@ -121,10 +121,14 @@
       <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-5">
         <h3 class="text-sm font-bold text-slate-700 border-b border-gray-100 pb-3">Gambar Berita</h3>
         <div>
-          <label class="block text-sm font-semibold text-slate-600 mb-2">Foto Utama Berita</label>
+          <label class="block text-sm font-semibold text-slate-600 mb-2">Foto Utama Berita <span class="text-xs text-slate-400 font-normal">(Opsional)</span></label>
 
-          <div id="preview-container" class="{% if not object.gambar %}hidden{% endif %} mb-3">
+          <div id="preview-container" class="{% if not object.gambar %}hidden{% endif %} mb-3 relative group/preview">
             <img id="image-preview" src="{% if object.gambar %}{{ object.gambar.url }}{% endif %}" class="w-full h-40 object-cover rounded-xl border">
+            <button type="button" onclick="clearImagePreview()" class="absolute top-2 right-2 bg-rose-600/90 hover:bg-rose-700 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm transition cursor-pointer border-none" title="Hapus Gambar">
+              <span class="material-symbols-outlined text-xs">delete</span> Hapus
+            </button>
+            <input type="hidden" name="gambar-clear" id="gambar-clear-input" value="">
           </div>
 
           <label for="id_gambar" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-emerald-400 hover:bg-emerald-50 transition" id="drop-zone">
@@ -222,6 +226,8 @@
 
   function handleImageFile(file) {
     if (file) {
+      const clearInput = document.getElementById('gambar-clear-input');
+      if (clearInput) clearInput.value = '';
       const hiddenAsset = document.getElementById('selected-asset-id');
       if (hiddenAsset) hiddenAsset.value = '';
       fileNameDisplay.textContent = file.name;
@@ -232,6 +238,17 @@
       }
       reader.readAsDataURL(file);
     }
+  }
+
+  function clearImagePreview() {
+    if (imagePreview) imagePreview.src = '';
+    if (previewContainer) previewContainer.classList.add('hidden');
+    if (fileInput) fileInput.value = '';
+    if (fileNameDisplay) fileNameDisplay.textContent = '';
+    const hiddenAsset = document.getElementById('selected-asset-id');
+    if (hiddenAsset) hiddenAsset.value = '';
+    const clearInput = document.getElementById('gambar-clear-input');
+    if (clearInput) clearInput.value = 'on';
   }
 
   if (fileInput) {

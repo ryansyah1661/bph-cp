@@ -458,6 +458,12 @@ class ArticleCreateView(AdminRequiredMixin, DateInputMixin, MediaAssetPickerMixi
     fields = ['judul_ind', 'judul_en', 'slug_ind', 'slug_en', 'short_ind', 'short_en', 'deskripsi_ind', 'deskripsi_en', 'tanggal', 'gambar']
     success_url = reverse_lazy('article_list')
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        if 'gambar' in form.fields:
+            form.fields['gambar'].required = False
+        return form
+
     def form_valid(self, form):
         from django.utils.text import slugify
         
@@ -484,6 +490,12 @@ class ArticleUpdateView(AdminRequiredMixin, DateInputMixin, MediaAssetPickerMixi
     template_name = 'core/custom_admin/articles/articles_form.html'
     fields = ['judul_ind', 'judul_en', 'slug_ind', 'slug_en', 'short_ind', 'short_en', 'deskripsi_ind', 'deskripsi_en', 'tanggal', 'gambar']
     success_url = reverse_lazy('article_list')
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        if 'gambar' in form.fields:
+            form.fields['gambar'].required = False
+        return form
 
     def form_valid(self, form):
         from django.utils.text import slugify
@@ -659,6 +671,12 @@ class StoryCreateView(AdminRequiredMixin, DateInputMixin, MediaAssetPickerMixin,
     fields = ['judul_ind', 'judul_en', 'slug_ind', 'slug_en', 'tanggal', 'lokasi', 'short_ind', 'short_en', 'deskripsi_ind', 'deskripsi_en', 'gambar', 'project']
     success_url = reverse_lazy('story_list')
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        if 'gambar' in form.fields:
+            form.fields['gambar'].required = False
+        return form
+
     def form_valid(self, form):
         from django.utils.text import slugify
 
@@ -685,6 +703,12 @@ class StoryUpdateView(AdminRequiredMixin, DateInputMixin, MediaAssetPickerMixin,
     template_name = 'core/custom_admin/story/story_form.html'
     fields = ['judul_ind', 'judul_en', 'slug_ind', 'slug_en', 'tanggal', 'lokasi', 'short_ind', 'short_en', 'deskripsi_ind', 'deskripsi_en', 'gambar', 'project']
     success_url = reverse_lazy('story_list')
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        if 'gambar' in form.fields:
+            form.fields['gambar'].required = False
+        return form
 
     def form_valid(self, form):
         from django.utils.text import slugify
