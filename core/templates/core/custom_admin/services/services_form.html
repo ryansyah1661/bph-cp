@@ -53,18 +53,19 @@
         </div>
       </div>
 
-      <!-- DESKRIPSI INDONESIA (QUILL EDITOR) -->
-      <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-        <label class="block text-sm font-semibold text-slate-700 mb-3">Detail Deskripsi Cakupan Kerja (Bahasa Indonesia) <span class="text-red-500">*</span></label>
-        {{ form.approach_ind }}
-        <div id="quill-editor-ind" style="height: 350px;"></div>
-      </div>
+      <!-- DETAIL DESKRIPSI CAKUPAN KERJA INDONESIA & ENGLISH BERDAMPINGAN (QUILL EDITOR) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <label class="block text-sm font-semibold text-slate-700 mb-3">Detail Deskripsi Cakupan Kerja (Bahasa Indonesia) <span class="text-red-500">*</span></label>
+          {{ form.approach_ind }}
+          <div id="quill-editor-ind" style="height: 350px;"></div>
+        </div>
 
-      <!-- DESKRIPSI ENGLISH (QUILL EDITOR) -->
-      <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-        <label class="block text-sm font-semibold text-slate-700 mb-3">Detail Deskripsi Cakupan Kerja (English)</label>
-        {{ form.approach_en }}
-        <div id="quill-editor-en" style="height: 350px;"></div>
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+          <label class="block text-sm font-semibold text-slate-700 mb-3">Detail Deskripsi Cakupan Kerja (English)</label>
+          {{ form.approach_en }}
+          <div id="quill-editor-en" style="height: 350px;"></div>
+        </div>
       </div>
 
     </div>
