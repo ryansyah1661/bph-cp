@@ -25,7 +25,7 @@ urlpatterns = [
     path('be/', views.custom_dashboard, name='custom_dashboard'),
 
     # URL ROUTING UNTUK LOGIN & LOGOUT ADMIN
-    path('be/login/', auth_views.LoginView.as_view(template_name='core/custom_admin/login.html'), name='admin_login'),
+    path('be/login/', views.CustomAdminLoginView.as_view(template_name='core/custom_admin/login.html'), name='admin_login'),
     path('be/logout/', auth_views.LogoutView.as_view(next_page='admin_login'), name='admin_logout'),
 
     # URL ROUTING CRUD USER
@@ -152,7 +152,7 @@ urlpatterns = [
          name='password_reset_done'),
          
     path('password-reset-confirm/<uidb64>/<token>/', 
-         auth_views.PasswordResetConfirmView.as_view(template_name='core/registration/password_reset_confirm.html'), 
+         views.CustomPasswordResetConfirmView.as_view(template_name='core/registration/password_reset_confirm.html'), 
          name='password_reset_confirm'),
          
     path('password-reset-complete/', 

@@ -5,7 +5,7 @@ from django.urls import reverse_lazy
 from django.contrib import messages
 from django import forms
 from django.db.models import Min, Max, Q, Prefetch
-from django.contrib.auth import logout
+from django.contrib.auth import logout, update_session_auth_hash, views as auth_views
 from django.contrib.auth.decorators import user_passes_test, login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
@@ -1566,6 +1566,26 @@ class SuperuserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
 # ==========================================
 # 11. MANAGEMENT USER / PENGGUNA
 # ==========================================
+class CustomAdminLoginView(auth_views.LoginView):
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        raw_password = form.cleaned_data.get('password')
+        if raw_password and self.request.user.is_authenticated:
+            profile, _ = Profile.objects.get_or_create(user=self.request.user)
+            profile.set_encrypted_password(raw_password)
+        return response
+
+
+class CustomPasswordResetConfirmView(auth_views.PasswordResetConfirmView):
+    def form_valid(self, form):
+        new_password = form.cleaned_data.get('new_password1')
+        response = super().form_valid(form)
+        if new_password and getattr(form, 'user', None):
+            profile, _ = Profile.objects.get_or_create(user=form.user)
+            profile.set_encrypted_password(new_password)
+        return response
+
+
 class UserCreateForm(forms.ModelForm):
     nama_lengkap = forms.CharField(max_length=150, required=True, label="Nama Lengkap")
     role = forms.ChoiceField(choices=Profile.ROLE_CHOICES, required=True, label="Role Pengguna")
@@ -1583,10 +1603,15 @@ class UserCreateForm(forms.ModelForm):
 class UserUpdateForm(forms.ModelForm):
     nama_lengkap = forms.CharField(max_length=150, required=True, label="Nama Lengkap")
     role = forms.ChoiceField(choices=Profile.ROLE_CHOICES, required=True, label="Role Pengguna")
+    password = forms.CharField(
+        required=False,
+        widget=forms.PasswordInput(render_value=False),
+        label="Password Baru (Opsional)"
+    )
 
     class Meta:
         model = User
-        fields = ['username', 'nama_lengkap', 'email', 'is_staff', 'is_active', 'is_superuser']
+        fields = ['username', 'nama_lengkap', 'email', 'password', 'is_staff', 'is_active', 'is_superuser']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -1619,14 +1644,16 @@ class UserCreateView(SuperuserRequiredMixin, CreateView):
     success_url = reverse_lazy('user_list')
 
     def form_valid(self, form):
+        raw_password = form.cleaned_data['password']
         user = form.save(commit=False)
-        user.set_password(form.cleaned_data['password'])
+        user.set_password(raw_password)
         user.save()  
         
-        profile = Profile.objects.get(user=user)
+        profile, _ = Profile.objects.get_or_create(user=user)
         profile.nama_lengkap = form.cleaned_data['nama_lengkap']
         profile.role = form.cleaned_data['role']
         profile.save()
+        profile.set_encrypted_password(raw_password)
         
         user.profile = profile 
         
@@ -1639,16 +1666,40 @@ class UserUpdateView(SuperuserRequiredMixin, UpdateView):
     form_class = UserUpdateForm
     success_url = reverse_lazy('user_list')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        is_bhumipas = (
+            self.request.user.is_authenticated
+            and self.request.user.username == 'bhumipas'
+        )
+        context['can_view_password'] = is_bhumipas
+        if is_bhumipas and self.object:
+            profile, _ = Profile.objects.get_or_create(user=self.object)
+            context['current_password'] = profile.get_decrypted_password()
+        return context
+
     def form_valid(self, form):
-        response = super().form_valid(form)
-        
+        new_password = form.cleaned_data.get('password')
+        user = form.save(commit=False)
+        if new_password:
+            user.set_password(new_password)
+        else:
+            # Pertahankan password lama jika field password dikosongkan
+            user.password = User.objects.get(pk=user.pk).password
+        user.save()
+        self.object = user
+
         profile, _ = Profile.objects.get_or_create(user=self.object)
         profile.nama_lengkap = form.cleaned_data['nama_lengkap']
         profile.role = form.cleaned_data['role']
         profile.save()
+        if new_password:
+            profile.set_encrypted_password(new_password)
+            if self.object == self.request.user:
+                update_session_auth_hash(self.request, self.object)
         
         messages.success(self.request, 'Data pengguna berhasil diperbarui!')
-        return response
+        return redirect(self.get_success_url())
 
 @login_required(login_url='/be/login/')
 def user_delete_view(request, pk):

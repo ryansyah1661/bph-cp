@@ -7,12 +7,66 @@ from django.utils import timezone
 
 import os
 import io
+import hmac
+import base64
+import hashlib
 import logging
 from PIL import Image
+from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 
 logger = logging.getLogger(__name__)
+
+
+def _derive_password_keys():
+    secret = settings.SECRET_KEY.encode('utf-8')
+    enc_key = hashlib.sha256(secret + b':bph_pwd_enc').digest()
+    mac_key = hashlib.sha256(secret + b':bph_pwd_mac').digest()
+    return enc_key, mac_key
+
+
+def _xor_keystream(data: bytes, enc_key: bytes, nonce: bytes) -> bytes:
+    output = bytearray(len(data))
+    offset = 0
+    counter = 0
+    while offset < len(data):
+        block = hashlib.sha256(enc_key + nonce + counter.to_bytes(4, 'big')).digest()
+        chunk = data[offset:offset + len(block)]
+        for i, b in enumerate(chunk):
+            output[offset + i] = b ^ block[i]
+        offset += len(chunk)
+        counter += 1
+    return bytes(output)
+
+
+def encrypt_password(raw_password: str) -> str:
+    """Encrypt a plaintext password symmetrically using SECRET_KEY."""
+    if not raw_password:
+        return ''
+    enc_key, mac_key = _derive_password_keys()
+    nonce = os.urandom(16)
+    ciphertext = _xor_keystream(raw_password.encode('utf-8'), enc_key, nonce)
+    mac = hmac.new(mac_key, nonce + ciphertext, hashlib.sha256).digest()
+    return base64.urlsafe_b64encode(nonce + mac + ciphertext).decode('ascii')
+
+
+def decrypt_password(token: str):
+    """Decrypt a stored password token; returns None if empty or invalid."""
+    if not token:
+        return None
+    try:
+        raw = base64.urlsafe_b64decode(token.encode('ascii'))
+        if len(raw) < 48:
+            return None
+        nonce, mac, ciphertext = raw[:16], raw[16:48], raw[48:]
+        enc_key, mac_key = _derive_password_keys()
+        expected_mac = hmac.new(mac_key, nonce + ciphertext, hashlib.sha256).digest()
+        if not hmac.compare_digest(mac, expected_mac):
+            return None
+        return _xor_keystream(ciphertext, enc_key, nonce).decode('utf-8')
+    except Exception:
+        return None
 
 def convert_image_to_webp(image_field, target_folder='articles', quality=85, max_dimension=2400):
     """
@@ -474,6 +528,15 @@ class Profile(models.Model):
     nama_lengkap = models.CharField(max_length=150, unique=True, blank=True, null=True, verbose_name="Nama Lengkap")
     foto_profil = models.ImageField(upload_to='profile_pics/', blank=True, null=True, verbose_name="Foto Profil")
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='admin', verbose_name="Role Pengguna")
+    encrypted_password = models.TextField(blank=True, null=True, verbose_name="Password Terenkripsi")
+
+    def set_encrypted_password(self, raw_password: str):
+        if raw_password:
+            self.encrypted_password = encrypt_password(raw_password)
+            self.save(update_fields=['encrypted_password'])
+
+    def get_decrypted_password(self):
+        return decrypt_password(self.encrypted_password)
 
     def __str__(self):
         return f"Profile {self.user.username}"
