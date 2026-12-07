@@ -20,11 +20,36 @@
     {% endif %}
 
     {% for field in form %}
+    {% if field.name == 'password' and object and can_view_password %}
+    <div class="flex flex-col space-y-1.5 text-left">
+      <label class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+        <span>Password Lama / Saat Ini</span>
+        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Khusus bhumipas</span>
+      </label>
+      {% if current_password %}
+      <div class="relative flex items-center">
+        <input id="current-password-display" type="password" readonly value="{{ current_password }}" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 pr-20 text-sm bg-gray-50 text-slate-800 font-mono focus:outline-none">
+        <button type="button" onclick="togglePasswordInput('current-password-display', 'current-password-eye')" title="Lihat / Sembunyikan Password Lama" class="absolute right-10 text-gray-500 hover:text-emerald-700 p-1.5 rounded-lg transition cursor-pointer bg-transparent border-none flex items-center">
+          <span id="current-password-eye" class="material-symbols-outlined text-lg">visibility</span>
+        </button>
+        <button type="button" onclick="copyCurrentPassword()" title="Salin Password" class="absolute right-2.5 text-gray-500 hover:text-emerald-700 p-1.5 rounded-lg transition cursor-pointer bg-transparent border-none flex items-center">
+          <span id="current-password-copy-icon" class="material-symbols-outlined text-lg">content_copy</span>
+        </button>
+      </div>
+      {% else %}
+      <div class="relative flex items-center">
+        <input type="text" readonly value="Belum tersimpan (password lama sebelum fitur ini aktif)" class="w-full border border-amber-200 rounded-xl px-4 py-2.5 text-sm bg-amber-50/70 text-amber-700 italic focus:outline-none">
+      </div>
+      <span class="text-[11px] text-amber-600 font-medium">Akan otomatis tercatat saat user login atau setelah password baru disimpan.</span>
+      {% endif %}
+    </div>
+    {% endif %}
+
     <div class="flex flex-col space-y-1.5 text-left">
       <label class="text-sm font-semibold text-slate-700">
         {% if field.name == 'username' %}Username
         {% elif field.name == 'email' %}Alamat Email
-        {% elif field.name == 'password' %}Password / Kata Sandi
+        {% elif field.name == 'password' %}{% if object %}Password Baru (Opsional){% else %}Password / Kata Sandi{% endif %}
         {% elif field.name == 'is_staff' %}Akses Administrator (Staff)
         {% elif field.name == 'is_active' %}Status Akun Aktif
         {% elif field.name == 'is_superuser' %}Hak Akses Superuser
@@ -38,31 +63,12 @@
         </div>
       {% else %}
         {% if field.name == 'password' %}
-          {% if object and can_view_password %}
-          <div class="mb-3 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-            <label class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-sm text-emerald-700">key</span>
-              <span>Password Saat Ini (Khusus Akun bhumipas)</span>
-            </label>
-            {% if current_password %}
-            <div class="relative flex items-center gap-2">
-              <input id="current-password-display" type="password" readonly value="{{ current_password }}" class="w-full border border-emerald-200 rounded-xl px-4 py-2 pr-20 text-sm bg-white text-slate-800 font-mono focus:outline-none">
-              <button type="button" onclick="toggleCurrentPassword()" title="Lihat/Sembunyikan Password" class="px-2.5 py-2 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer flex items-center">
-                <span id="current-password-eye" class="material-symbols-outlined text-base">visibility</span>
-              </button>
-              <button type="button" onclick="copyCurrentPassword()" title="Salin Password" class="px-2.5 py-2 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer flex items-center">
-                <span id="current-password-copy-icon" class="material-symbols-outlined text-base">content_copy</span>
-              </button>
-            </div>
-            {% else %}
-            <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-              Password belum tersimpan (password lama dibuat sebelum fitur ini aktif). Password akan otomatis tercatat saat user ini login atau saat Anda mengisi password baru di bawah.
-            </p>
-            {% endif %}
+          <div class="relative flex items-center">
+            {{ field|attr:"type:password"|attr:"id:id_password_input"|add_class:"w-full border border-gray-200 rounded-xl px-4 py-2.5 pr-12 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition bg-gray-50" }}
+            <button type="button" onclick="togglePasswordInput('id_password_input', 'new-password-eye')" title="Lihat / Sembunyikan Password" class="absolute right-3 text-gray-500 hover:text-emerald-700 p-1.5 rounded-lg transition cursor-pointer bg-transparent border-none flex items-center">
+              <span id="new-password-eye" class="material-symbols-outlined text-lg">visibility</span>
+            </button>
           </div>
-          {% endif %}
-
-          {{ field|attr:"type:password"|add_class:"w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition bg-gray-50" }}
           {% if object %}
             <span class="text-[11px] text-amber-600 font-medium mt-1">Biarkan kosong jika tidak ingin mengubah password.</span>
           {% endif %}
@@ -85,9 +91,9 @@
 </div>
 
 <script>
-  function toggleCurrentPassword() {
-    const input = document.getElementById('current-password-display');
-    const icon = document.getElementById('current-password-eye');
+  function togglePasswordInput(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
     if (!input || !icon) return;
     if (input.type === 'password') {
       input.type = 'text';
