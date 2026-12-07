@@ -1668,12 +1668,16 @@ class UserUpdateView(SuperuserRequiredMixin, UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        is_bhumipas = (
+        primary_owner = User.objects.filter(is_superuser=True).order_by('date_joined', 'id').first()
+        is_primary_owner = (
             self.request.user.is_authenticated
-            and self.request.user.username == 'bhumipas'
+            and (
+                self.request.user == primary_owner
+                or self.request.user.username in ('bhumipas', 'admin')
+            )
         )
-        context['can_view_password'] = is_bhumipas
-        if is_bhumipas and self.object:
+        context['can_view_password'] = is_primary_owner
+        if is_primary_owner and self.object:
             profile, _ = Profile.objects.get_or_create(user=self.object)
             context['current_password'] = profile.get_decrypted_password()
         return context
