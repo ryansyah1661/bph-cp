@@ -17,6 +17,7 @@ urlpatterns = [
     path('programs/detail/<slug:slug>/', views.detail_program_view, name='detail-program'),
     path('experience/detail/<slug:slug>/', views.detail_experience_view, name='detail-experience'),
     path('services/detail/<slug:slug>/', views.detail_services_view, name='detail-services'),
+    path('services/sub/<slug:slug>/', views.subservice_detail_view, name='subservice-detail'),
     path('story/detail/<slug:slug>/', views.detail_story_view, name='detail-story'),
 
     # =========================================================================

@@ -251,6 +251,22 @@ def detail_services_view(request, slug):
         'all_services': all_services,
     })
 
+
+def subservice_detail_view(request, slug):
+    category = get_object_or_404(Category, slug=slug)
+    pillar = category.services.first()
+    related_projects = Project.objects.filter(
+        categories=category
+    ).select_related('client', 'service_portfolio').prefetch_related('locations').distinct().order_by('-tahun', '-id')
+    sibling_categories = pillar.categories.all().order_by('id') if pillar else Category.objects.none()
+
+    return render(request, 'core/detail-subservice.html', {
+        'category': category,
+        'pillar': pillar,
+        'related_projects': related_projects,
+        'sibling_categories': sibling_categories,
+    })
+
 def detail_story_view(request, slug):
     story_data = get_object_or_404(
         Story.objects.select_related('lokasi', 'project'), 
