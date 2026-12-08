@@ -578,6 +578,15 @@ class ProjectCreateView(AdminRequiredMixin, MediaAssetPickerMixin, CreateView):
             }
             for c in all_clients
         ])
+        all_categories = Category.objects.prefetch_related('services').all().order_by('name')
+        context['categories_json'] = json.dumps([
+            {
+                'id': str(cat.id),
+                'text': cat.name,
+                'service_ids': [str(s.id) for s in cat.services.all()]
+            }
+            for cat in all_categories
+        ])
         context['selected_group_id'] = ''
         return context
 
@@ -626,6 +635,15 @@ class ProjectUpdateView(AdminRequiredMixin, MediaAssetPickerMixin, UpdateView):
                 'group_id': str(c.group_id) if c.group_id else ''
             }
             for c in all_clients
+        ])
+        all_categories = Category.objects.prefetch_related('services').all().order_by('name')
+        context['categories_json'] = json.dumps([
+            {
+                'id': str(cat.id),
+                'text': cat.name,
+                'service_ids': [str(s.id) for s in cat.services.all()]
+            }
+            for cat in all_categories
         ])
         selected_gid = ''
         if self.object:

@@ -87,9 +87,9 @@
         </div>
 
         <div class="block-input-group">
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Kategori Proyek <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Kategori / Sub-Layanan Proyek <span class="text-red-500">*</span></label>
           <div class="django-input-wrapper text-xs custom-multi-select">{{ form.categories }}</div>
-          <p class="text-xs text-gray-400 mt-1">Anda bisa memilih, mencari, dan menghapus beberapa kategori sekaligus secara instan.</p>
+          <p class="text-xs text-gray-400 mt-1">Pilihan sub-layanan otomatis tersaring sesuai Portofolio Layanan yang dipilih di atas.</p>
         </div>
       </div>
 
@@ -406,14 +406,46 @@
     });
   }
 
+  const allCategoriesData = {{ categories_json|default:"[]"|safe }};
+  const servicePortfolioSelect = document.getElementById('id_service_portfolio');
   const categorySelect = document.getElementById('id_categories');
+  let categoryTomSelect = null;
+
   if (categorySelect) {
-    new TomSelect(categorySelect, {
+    categoryTomSelect = new TomSelect(categorySelect, {
       plugins: ['remove_button'],
       create: false,
-      placeholder:"Pilih kategori proyek...",
+      placeholder: "Pilih sub-layanan proyek...",
       allowEmptyOption: true,
     });
+
+    function updateCategoriesOptions(serviceId, clearCurrent = false) {
+      if (!categoryTomSelect) return;
+      const currentValues = clearCurrent ? [] : categoryTomSelect.getValue();
+      const filtered = serviceId
+        ? allCategoriesData.filter(c => c.service_ids.includes(String(serviceId)))
+        : [];
+      const optionsToShow = filtered.length > 0 ? filtered : allCategoriesData;
+
+      categoryTomSelect.clearOptions();
+      optionsToShow.forEach(c => {
+        categoryTomSelect.addOption({ value: c.id, text: c.text });
+      });
+
+      const validIds = new Set(optionsToShow.map(c => c.id));
+      const keptValues = Array.isArray(currentValues)
+        ? currentValues.filter(v => validIds.has(String(v)))
+        : [];
+      categoryTomSelect.setValue(keptValues, true);
+      categoryTomSelect.refreshOptions(false);
+    }
+
+    if (servicePortfolioSelect) {
+      updateCategoriesOptions(servicePortfolioSelect.value, false);
+      servicePortfolioSelect.addEventListener('change', function () {
+        updateCategoriesOptions(this.value, true);
+      });
+    }
   }
 
   const fileInput = document.getElementById('id_image');
