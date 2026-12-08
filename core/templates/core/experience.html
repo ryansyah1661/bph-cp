@@ -447,6 +447,72 @@
     </div>
   </section>
 
+  <!-- PEATLAND TRACK RECORD (HALAMAN 23 WORD) -->
+  <section class="w-full bg-white py-16 border-t border-gray-100">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 text-[#308935] font-semibold text-xs md:text-sm uppercase tracking-wider mb-2">
+          <span class="material-symbols-outlined text-lg">water_ec</span>
+          <span>{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental &amp; Social Assessment{% else %}Penilaian Lingkungan &amp; Sosial{% endif %}</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-emerald-950 tracking-tight mb-2">
+          {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Peat Inventory and Drainability Assessment{% else %}Inventarisasi Gambut &amp; Penilaian Drainabilitas{% endif %}
+        </h2>
+        <p class="text-sm text-gray-500">
+          {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+            Inventoried and mapped peat distribution based on soil characteristics and properties, and classified land suitability for replanting in line with regulations and standards.
+          {% else %}
+            Menginventarisasi dan memetakan sebaran gambut berdasarkan karakteristik tanah, serta mengklasifikasikan kesesuaian lahan untuk penanaman kembali sesuai regulasi dan standar.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] bg-white">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-900 text-white text-xs uppercase font-extrabold tracking-wider border-b border-emerald-950">
+              <th class="py-4 px-5 w-28 text-emerald-100 whitespace-nowrap">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Year{% else %}Tahun{% endif %}</th>
+              <th class="py-4 px-5 text-white">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Project{% else %}Proyek{% endif %}</th>
+              <th class="py-4 px-5 text-emerald-100">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Location{% else %}Lokasi{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory – PT Cipta Usaha Sejati, PAS Group</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory – PT Jalin Vaneo, PAS Group</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory – PT Nabire Baru and KPMA Wate Asiaina, Goodhope Group</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Central Papua{% else %}Papua Tengah{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2023</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory – PT Mitra Aneka Rezeki, PAS Group</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2023</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory and Drainability Assessment – PT Gawi Bahandep Sawit Mekar, TAP Group</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Central Kalimantan{% else %}Kalimantan Tengah{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2022</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Peat Inventory and Drainability Assessment – PTPN IV Units Ajamu, Meranti Paham, Panai Jaya and Batang Laping</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}North Sumatra{% else %}Sumatera Utara{% endif %}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </main>
 {% endblock %}
 
