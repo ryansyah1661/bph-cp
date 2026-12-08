@@ -134,41 +134,55 @@
 <main class="flex-grow bg-background">
 
   <!-- HERO BANNER (RINGKAS & TIDAK PADAT) -->
-  {% include 'core/partials/hero-banner.html' with title="Pengalaman BPH" title_en="BPH Experience" subtitle="OUR TRACK RECORD" subtitle_en="OUR TRACK RECORD" desc="Kami memberikan layanan terbaik untuk memberikan pengalaman yang tak terlupakan." desc_en="We provide the best services to deliver an unforgettable experience." bg_image="images/about-hero.jpg" %}
+  {% include 'core/partials/hero-banner.html' with title="Pengalaman BPH" title_en="Our Experience" subtitle="OUR TRACK RECORD" subtitle_en="OUR TRACK RECORD" desc="Sejak 2018, BPH telah mendukung perusahaan, mitra pembangunan, dan institusi pemerintah dari Aceh hingga Papua." desc_en="Since 2018, BPH has supported companies, development partners and government institutions from Aceh to Papua." bg_image="images/about-hero.jpg" %}
 
-  <!-- STATISTIK SECTION -->
+  <!-- STATISTIK SECTION (EXPERIENCE IN NUMBERS) -->
   <section class="w-full bg-white py-14 border-b border-gray-100">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
         <div class="flex flex-col items-center space-y-3">
           <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
             <span class="material-symbols-outlined text-2xl font-bold">work_history</span>
           </div>
-          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">{{ total_tahun_bekerja }} {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Years{% else %}Tahun{% endif %}</h3>
+          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">8 {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Years{% else %}Tahun{% endif %}</h3>
           <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Experience{% else %}Pengalaman{% endif %}</p>
         </div>
         <div class="flex flex-col items-center space-y-3">
           <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
             <span class="material-symbols-outlined text-2xl font-bold">account_tree</span>
           </div>
-          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">{{ total_proyek }} {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Projects{% else %}Proyek{% endif %}</h3>
+          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">51+ {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Projects{% else %}Proyek{% endif %}</h3>
           <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Completed{% else %}Telah Dikerjakan{% endif %}</p>
-        </div>
-        <div class="flex flex-col items-center space-y-3">
-          <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-2xl font-bold">near_me</span>
-          </div>
-          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">{{ total_provinsi }} {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Provinces{% else %}Provinsi{% endif %}</h3>
-          <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Project Locations{% else %}Lokasi Proyek{% endif %}</p>
         </div>
         <div class="flex flex-col items-center space-y-3">
           <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
             <span class="material-symbols-outlined text-2xl font-bold">groups</span>
           </div>
-          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">{{ total_klien }} {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Clients{% else %}Klien{% endif %}</h3>
-          <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Public & Private Sectors{% else %}Dari Sektor Publik dan Swasta{% endif %}</p>
+          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">32+ {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Clients{% else %}Klien{% endif %}</h3>
+          <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Public &amp; Private Sectors{% else %}Sektor Publik &amp; Swasta{% endif %}</p>
+        </div>
+        <div class="flex flex-col items-center space-y-3">
+          <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
+            <span class="material-symbols-outlined text-2xl font-bold">near_me</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">18 {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Provinces{% else %}Provinsi{% endif %}</h3>
+          <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Across Indonesia{% else %}Di Seluruh Indonesia{% endif %}</p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 flex flex-col items-center space-y-3">
+          <div class="h-16 w-14 rounded-full bg-[#308935] flex items-center justify-center text-white">
+            <span class="material-symbols-outlined text-2xl font-bold">co2</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-black text-[#308935]">8 {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon &amp; NbS{% else %}Karbon &amp; NbS{% endif %}</h3>
+          <p class="text-xs font-semibold text-gray-500 tracking-wide">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon &amp; NbS Projects{% else %}Proyek Karbon &amp; NbS{% endif %}</p>
         </div>
       </div>
+      <p class="text-center text-sm text-gray-500 italic mt-10 max-w-2xl mx-auto">
+        {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+          Since 2018, BPH has supported companies, development partners and government institutions from Aceh to Papua.
+        {% else %}
+          Sejak 2018, BPH telah mendukung perusahaan, mitra pembangunan, dan institusi pemerintah dari Aceh hingga Papua.
+        {% endif %}
+      </p>
     </div>
   </section>
 
