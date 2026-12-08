@@ -219,9 +219,9 @@
           </div>
           <p class="text-sm text-on-surface-variant leading-relaxed">
             {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              To protect the environment and natural resources, and maintain an effective environmental management system that complies with national and international standards.
+              Protect the environment and natural resources through an effective environmental management system that complies with national and international standards.
             {% else %}
-              {% trans "Melindungi lingkungan dan sumber daya alam, serta memelihara sistem manajemen lingkungan yang efektif dan patuh terhadap standar nasional maupun internasional." %}
+              {% trans "Melindungi lingkungan dan sumber daya alam, melalui sistem pengelolaan lingkungan yang efektif serta memenuhi standar nasional maupun internasional." %}
             {% endif %}
           </p>
         </div>
@@ -238,9 +238,9 @@
           </div>
           <p class="text-sm text-on-surface-variant leading-relaxed">
             {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              On environmental awareness among the staff, sub-consultants, and our clients through the distribution of policy in the refresher and induction training program.
+              Build environmental awareness among staff, sub-consultants and clients through induction and refresher training.
             {% else %}
-              {% trans "Membangun kesadaran lingkungan di antara seluruh staf, sub-konsultan, dan klien melalui penyampaian kebijakan dalam program pelatihan induksi serta pelatihan penyegaran berkala." %}
+              {% trans "Membangun kesadaran lingkungan di kalangan staf, subkonsultan, dan klien melalui pelatihan pengenalan serta pelatihan penyegaran." %}
             {% endif %}
           </p>
         </div>
@@ -257,30 +257,136 @@
           </div>
           <p class="text-sm text-on-surface-variant leading-relaxed">
             {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              For any environmental initiatives from our staff and our clients and encourage the implementation of environmentally sustainable practices.
+              Encourage environmental initiatives and sustainable practices by our staff and clients.
             {% else %}
-              {% trans "Mendukung setiap inisiatif lingkungan dari staf maupun klien serta mendorong penerapan praktik keberlanjutan yang ramah lingkungan." %}
+              {% trans "Mendorong inisiatif lingkungan dan praktik berkelanjutan oleh staf serta klien kami." %}
             {% endif %}
           </p>
         </div>
       </div>
 
-      <!-- Quote Box dari Direksi -->
-      <div class="relative bg-emerald-900 text-surface-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md overflow-hidden">
-        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/5 rounded-full blur-xl pointer-events-none"></div>
-        <div class="flex items-center gap-4 z-10">
-          <span class="material-symbols-outlined text-tertiary text-3xl shrink-0">format_quote</span>
-          <p class="font-serif italic text-sm md:text-base text-surface-white/95 leading-relaxed">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              “This Quality Policy is reviewed regularly by The Directors with continual improvement targets set and monitored”
-            {% else %}
-              {% trans "“Kebijakan Mutu ini ditinjau secara berkala oleh Direksi dengan target perbaikan berkelanjutan yang ditetapkan dan dipantau secara konsisten.”" %}
-            {% endif %}
+      <!-- SUB-SEKSI ENVIRONMENTAL POLICY (KEBIJAKAN LINGKUNGAN) -->
+      <div class="pt-12 mt-12 border-t border-border-subtle">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h3 class="font-headline-lg text-2xl md:text-3xl font-bold text-on-surface mb-2">
+            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental Policy{% else %}{% trans "Kebijakan Lingkungan" %}{% endif %}
+          </h3>
+          <p class="font-body-md text-sm md:text-base text-on-surface-variant">
+            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Our Commitment to Protecting the Environment and Natural Resources.{% else %}{% trans "Komitmen kami dalam menjaga kelestarian lingkungan dan sumber daya alam." %}{% endif %}
           </p>
         </div>
-        <span class="z-10 shrink-0 text-xs uppercase tracking-wider font-bold bg-white/10 text-white px-3 py-1.5 rounded-full border border-white/15">
-          BPH Board of Directors
-        </span>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mb-4">
+              <span class="material-symbols-outlined text-xl">forest</span>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Protect natural resources and the environment.
+              {% else %}
+                {% trans "Melindungi sumber daya alam dan lingkungan hidup." %}
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mb-4">
+              <span class="material-symbols-outlined text-xl">recycling</span>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Reduce environmental impacts, waste and pollution.
+              {% else %}
+                {% trans "Mengurangi dampak lingkungan, limbah, dan polusi." %}
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mb-4">
+              <span class="material-symbols-outlined text-xl">verified</span>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Maintain an environmental management system that meets national and international standards.
+              {% else %}
+                {% trans "Menjaga sistem manajemen lingkungan yang memenuhi standar nasional maupun internasional." %}
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-SEKSI QUALITY OBJECTIVES (SASARAN MUTU) -->
+      <div class="pt-12 mt-12 border-t border-border-subtle">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h3 class="font-headline-lg text-2xl md:text-3xl font-bold text-on-surface mb-2">
+            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Quality Objectives{% else %}{% trans "Sasaran Mutu" %}{% endif %}
+          </h3>
+          <p class="font-body-md text-sm md:text-base text-on-surface-variant">
+            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Driving Excellence, Collaboration, and Integrity in Every Engagement.{% else %}{% trans "Mendorong keunggulan, kolaborasi, dan integritas dalam setiap kerja sama." %}{% endif %}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- OBJECTIVE 1: Passionate -->
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl">workspace_premium</span>
+              </div>
+              <h4 class="text-lg font-bold text-on-surface">
+                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Passionate{% else %}{% trans "Passionate" %}{% endif %}
+              </h4>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Deliver high-quality services that meet our partners' needs and Indonesian regulations.
+              {% else %}
+                {% trans "Memberikan layanan berkualitas tinggi yang memenuhi kebutuhan mitra serta peraturan di Indonesia." %}
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- OBJECTIVE 2: Teamwork -->
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl">handshake</span>
+              </div>
+              <h4 class="text-lg font-bold text-on-surface">
+                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Teamwork{% else %}{% trans "Teamwork" %}{% endif %}
+              </h4>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Involve our partners in project planning to achieve the best results.
+              {% else %}
+                {% trans "Melibatkan mitra dalam perencanaan proyek untuk mencapai hasil terbaik." %}
+              {% endif %}
+            </p>
+          </div>
+
+          <!-- OBJECTIVE 3: Endeavour -->
+          <div class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-8 flex flex-col h-full shadow-sm hover:border-primary/40 transition-colors">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl">rocket_launch</span>
+              </div>
+              <h4 class="text-lg font-bold text-on-surface">
+                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Endeavour{% else %}{% trans "Endeavour" %}{% endif %}
+              </h4>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                Deliver on time and within budget, with openness, honesty, consistency and transparency.
+              {% else %}
+                {% trans "Menyelesaikan pekerjaan tepat waktu dan sesuai anggaran, dengan keterbukaan, kejujuran, konsistensi, dan transparansi." %}
+              {% endif %}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
