@@ -360,6 +360,93 @@
     </div>
   </section>
 
+  <!-- CARBON & NATURE-BASED SOLUTIONS TRACK RECORD (HALAMAN 14 WORD) -->
+  <section class="w-full bg-[#f8faf9] py-16 border-t border-gray-100">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 text-[#308935] font-semibold text-xs md:text-sm uppercase tracking-wider mb-2">
+          <span class="material-symbols-outlined text-lg">co2</span>
+          <span>{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon &amp; NbS Portfolio{% else %}Portofolio Karbon &amp; NbS{% endif %}</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-emerald-950 tracking-tight mb-2">
+          {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon &amp; Nature-Based Solutions Track Record{% else %}Rekam Jejak Karbon &amp; Solusi Berbasis Alam{% endif %}
+        </h2>
+        <p class="text-sm text-gray-500">
+          {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+            Selected BPH projects supporting carbon, REDD+ and nature-based solutions in Indonesia.
+          {% else %}
+            Proyek pilihan BPH yang mendukung inisiatif karbon, REDD+, dan solusi berbasis alam di Indonesia.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.05)] bg-white">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-emerald-900 text-white text-xs uppercase font-extrabold tracking-wider border-b border-emerald-950">
+              <th class="py-4 px-5 w-32 text-emerald-100 whitespace-nowrap">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Year{% else %}Tahun{% endif %}</th>
+              <th class="py-4 px-5 text-white">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Project{% else %}Proyek{% endif %}</th>
+              <th class="py-4 px-5 text-emerald-100">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Client{% else %}Klien{% endif %}</th>
+              <th class="py-4 px-5 text-emerald-100">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Location{% else %}Lokasi{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2026</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Biodiversity Assessment for Carbon Project</td>
+              <td class="py-4 px-5">PT Sempinur Bunga Energi</td>
+              <td class="py-4 px-5">Kapuas Hulu, {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <!-- Baris dengan warna aksen: Lestari Capital – Daemeter -->
+            <tr class="bg-emerald-50/90 hover:bg-emerald-100/70 transition-colors border-l-4 border-l-[#308935]">
+              <td class="py-4 px-5 font-bold text-emerald-900 whitespace-nowrap">2024–2025</td>
+              <td class="py-4 px-5 font-bold text-emerald-950">Social and Biodiversity Impact Assessment for Carbon Project</td>
+              <td class="py-4 px-5 font-semibold text-emerald-900">Lestari Capital – Daemeter</td>
+              <td class="py-4 px-5 text-emerald-900">Jambi</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024–2025</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Biodiversity Management Plan</td>
+              <td class="py-4 px-5">PT Kideco Jaya Agung</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}East Kalimantan{% else %}Kalimantan Timur{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Social and Biodiversity Impact Assessment for Carbon Project in PBPH-RE</td>
+              <td class="py-4 px-5">USAID SEGAR &amp; PT Hutan Kencana Damai</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2024</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Strategic Plan for Carbon Offset Development in Social Forestry Areas</td>
+              <td class="py-4 px-5">PT Kideco Jaya Agung</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}East Kalimantan{% else %}Kalimantan Timur{% endif %}</td>
+            </tr>
+            <!-- Baris dengan warna aksen: Rimba Collective -->
+            <tr class="bg-emerald-50/90 hover:bg-emerald-100/70 transition-colors border-l-4 border-l-[#308935]">
+              <td class="py-4 px-5 font-bold text-emerald-900 whitespace-nowrap">2023</td>
+              <td class="py-4 px-5 font-bold text-emerald-950">Feasibility Study for the Rimba Collective (Wapoga–Salaki Conservation Project)</td>
+              <td class="py-4 px-5 font-semibold text-emerald-900">Lestari Capital</td>
+              <td class="py-4 px-5 text-emerald-900">Papua</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2022</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Exit Strategy Development for Forest Investment Program-1 (REDD+)</td>
+              <td class="py-4 px-5">KLHK – ADB</td>
+              <td class="py-4 px-5">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-4 px-5 font-bold text-slate-700 whitespace-nowrap">2021–2022</td>
+              <td class="py-4 px-5 font-semibold text-emerald-950">Technical Design for Rehabilitation with Assisted Natural Regeneration under REDD+ (FIP)</td>
+              <td class="py-4 px-5">ADB – KLHK</td>
+              <td class="py-4 px-5">Kapuas Hulu &amp; Sintang, {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}West Kalimantan{% else %}Kalimantan Barat{% endif %}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </main>
 {% endblock %}
 
