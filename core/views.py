@@ -1091,10 +1091,24 @@ class CategoryListView(AdminRequiredMixin, ListView):
     model = Category
     template_name = 'core/custom_admin/category/category_list.html'
     context_object_name = 'categories'
-    paginate_by = 10
 
     def get_queryset(self):
-        return Category.objects.all().order_by('-id')
+        return Category.objects.prefetch_related('services').all().order_by('id')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        services = Service.objects.prefetch_related('categories').all().order_by('id')
+        pillar_groups = []
+        assigned_ids = set()
+        for svc in services:
+            cats = list(svc.categories.all().order_by('id'))
+            if cats:
+                pillar_groups.append({'pillar': svc, 'categories': cats})
+                assigned_ids.update(c.id for c in cats)
+        unassigned = [c for c in context['categories'] if c.id not in assigned_ids]
+        context['pillar_groups'] = pillar_groups
+        context['unassigned_categories'] = unassigned
+        return context
 
 class CategoryCreateView(AdminRequiredMixin, CreateView):
     model = Category
