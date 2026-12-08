@@ -1116,11 +1116,21 @@ class CategoryCreateView(AdminRequiredMixin, CreateView):
     fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en']
     success_url = reverse_lazy('category_list')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['all_pillars'] = Service.objects.all().order_by('id')
+        context['selected_pillar_id'] = None
+        return context
+
     def form_valid(self, form):
         if not form.instance.slug_en and form.instance.slug_ind:
             form.instance.slug_en = form.instance.slug_ind
-        messages.success(self.request, 'Kategori baru berhasil ditambahkan!')
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        pillar_id = self.request.POST.get('pillar_id')
+        if pillar_id:
+            self.object.services.set([pillar_id])
+        messages.success(self.request, 'Layanan baru berhasil ditambahkan!')
+        return response
 
 class CategoryUpdateView(AdminRequiredMixin, UpdateView):
     model = Category
@@ -1128,11 +1138,24 @@ class CategoryUpdateView(AdminRequiredMixin, UpdateView):
     fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en']
     success_url = reverse_lazy('category_list')
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['all_pillars'] = Service.objects.all().order_by('id')
+        first_pillar = self.object.services.first()
+        context['selected_pillar_id'] = first_pillar.id if first_pillar else None
+        return context
+
     def form_valid(self, form):
         if not form.instance.slug_en and form.instance.slug_ind:
             form.instance.slug_en = form.instance.slug_ind
-        messages.success(self.request, 'Data kategori berhasil diperbarui!')
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        pillar_id = self.request.POST.get('pillar_id')
+        if pillar_id:
+            self.object.services.set([pillar_id])
+        else:
+            self.object.services.clear()
+        messages.success(self.request, 'Data layanan berhasil diperbarui!')
+        return response
 
 @login_required(login_url='/be/login/')
 @user_passes_test(lambda u: u.is_staff, login_url='/be/login/')
