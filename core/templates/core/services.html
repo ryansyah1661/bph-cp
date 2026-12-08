@@ -33,270 +33,257 @@
         </p>
       </div>
 
-      <!-- 4 KARTU PILAR -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-        <button type="button" onclick="selectServicePillar('discover', true)" data-pillar-card="discover" class="pillar-card text-left bg-surface-white border-2 border-primary rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col h-full cursor-pointer">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Discover</span>
-            <span class="material-symbols-outlined text-primary text-2xl">search_insights</span>
-          </div>
-          <h3 class="text-lg font-bold text-on-surface mb-3 leading-snug">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental &amp; Social Assessment{% else %}{% trans "Penilaian Lingkungan &amp; Sosial" %}{% endif %}
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed mt-auto">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              Field-based evidence on ecological, land and social conditions
-            {% else %}
-              {% trans "Bukti berbasis lapangan mengenai kondisi ekologi, lahan, dan sosial" %}
-            {% endif %}
-          </p>
-        </button>
+      <!-- ACCORDION 4 PILAR LAYANAN (HALAMAN 7 - 11 WORD) -->
+      <div class="space-y-4">
 
-        <button type="button" onclick="selectServicePillar('climate', true)" data-pillar-card="climate" class="pillar-card text-left bg-surface-white border border-border-subtle rounded-2xl p-6 shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col h-full cursor-pointer">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Climate</span>
-            <span class="material-symbols-outlined text-primary text-2xl">co2</span>
-          </div>
-          <h3 class="text-lg font-bold text-on-surface mb-3 leading-snug">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Nature-Based Solutions &amp; Carbon Project Development and Support{% else %}{% trans "Solusi Berbasis Alam &amp; Pengembangan serta Dukungan Proyek Karbon" %}{% endif %}
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed mt-auto">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              Social, biodiversity and safeguard expertise across the carbon project cycle
-            {% else %}
-              {% trans "Keahlian sosial, keanekaragaman hayati, dan pengaman di seluruh siklus proyek karbon" %}
-            {% endif %}
-          </p>
-        </button>
+        <!-- ACCORDION 1: DISCOVER -->
+        <div class="accordion-item bg-surface-white border-2 border-primary rounded-2xl overflow-hidden shadow-sm transition-all" data-accordion="discover">
+          <button type="button" onclick="toggleServiceAccordion('discover')" class="w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 cursor-pointer bg-transparent border-none hover:bg-emerald-50/40 transition-colors">
+            <div class="flex items-start md:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl">search_insights</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">Discover</span>
+                  <h3 class="text-lg md:text-xl font-bold text-on-surface">
+                    {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental &amp; Social Assessment{% else %}{% trans "Penilaian Lingkungan &amp; Sosial" %}{% endif %}
+                  </h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Field-based evidence on ecological, land and social conditions{% else %}{% trans "Bukti berbasis lapangan mengenai kondisi ekologi, lahan, dan sosial" %}{% endif %}
+                </p>
+              </div>
+            </div>
+            <span class="accordion-chevron material-symbols-outlined text-2xl text-primary shrink-0 transition-transform duration-300 rotate-180">expand_more</span>
+          </button>
 
-        <button type="button" onclick="selectServicePillar('plan', true)" data-pillar-card="plan" class="pillar-card text-left bg-surface-white border border-border-subtle rounded-2xl p-6 shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col h-full cursor-pointer">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Plan</span>
-            <span class="material-symbols-outlined text-primary text-2xl">fact_check</span>
-          </div>
-          <h3 class="text-lg font-bold text-on-surface mb-3 leading-snug">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental Planning &amp; Compliance{% else %}{% trans "Perencanaan &amp; Kepatuhan Lingkungan" %}{% endif %}
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed mt-auto">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              Management plans, permits and governance that meet national and international standards
-            {% else %}
-              {% trans "Rencana pengelolaan, perizinan, dan tata kelola yang memenuhi standar nasional dan internasional" %}
-            {% endif %}
-          </p>
-        </button>
-
-        <button type="button" onclick="selectServicePillar('restore', true)" data-pillar-card="restore" class="pillar-card text-left bg-surface-white border border-border-subtle rounded-2xl p-6 shadow-sm hover:border-primary/50 hover:shadow-md transition-all flex flex-col h-full cursor-pointer">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Restore</span>
-            <span class="material-symbols-outlined text-primary text-2xl">park</span>
-          </div>
-          <h3 class="text-lg font-bold text-on-surface mb-3 leading-snug">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Ecosystem Restoration &amp; Community Programs{% else %}{% trans "Restorasi Ekosistem &amp; Program Pemberdayaan Masyarakat" %}{% endif %}
-          </h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed mt-auto">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              Restoration and community programs on the ground, with communities as partners
-            {% else %}
-              {% trans "Program restorasi dan kemasyarakatan di lapangan, dengan masyarakat sebagai mitra" %}
-            {% endif %}
-          </p>
-        </button>
-      </div>
-
-      <!-- DETAIL PILAR LAYANAN (HALAMAN 8 - 11 WORD) -->
-      <div id="pillar-details-section" class="bg-surface-white border border-border-subtle rounded-2xl p-6 md:p-10 shadow-sm">
-        <!-- PILAR 1: DISCOVER -->
-        <div id="pillar-panel-discover" class="pillar-panel">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-border-subtle">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Discover</span>
-              <h3 class="text-2xl font-bold text-on-surface mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental &amp; Social Assessment{% else %}{% trans "Penilaian Lingkungan &amp; Sosial" %}{% endif %}
-              </h3>
-              <p class="text-sm text-on-surface-variant mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Generating field-based evidence on ecological, land and social conditions to inform sound decisions.{% else %}{% trans "Menghasilkan bukti berbasis lapangan mengenai kondisi ekologi, lahan, dan sosial untuk mendukung pengambilan keputusan yang tepat." %}{% endif %}
-              </p>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Biodiversity Assessment &amp; Monitoring{% else %}1. Penilaian &amp; Pemantauan Keanekaragaman Hayati{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Flora and fauna assessment, threatened species and monitoring design.{% else %}Penilaian flora dan fauna, spesies terancam punah, serta desain pemantauan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. High Conservation Value (HCV) Assessment{% else %}2. Penilaian Nilai Konservasi Tinggi (NKT / HCV){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Identification and mapping of HCV 1–6 with management and monitoring recommendations.{% else %}Identifikasi dan pemetaan NKT 1–6 beserta rekomendasi pengelolaan dan pemantauan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. High Carbon Stock Approach (HCSA) Assessment{% else %}3. Penilaian Pendekatan Stok Karbon Tinggi (HCSA){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Identification and mapping of high carbon stock area with management and monitoring recommendations.{% else %}Identifikasi dan pemetaan area stok karbon tinggi beserta rekomendasi pengelolaan dan pemantauan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Social Impact &amp; Livelihood Assessment{% else %}4. Penilaian Dampak Sosial &amp; Penghidupan{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Socio-economic baselines, land tenure and stakeholder mapping.{% else %}Data dasar sosial-ekonomi, penguasaan lahan, dan pemetaan pemangku kepentingan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Soil Survey &amp; Land Suitability Evaluation{% else %}5. Survei Tanah &amp; Evaluasi Kesesuaian Lahan{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Detailed soil surveys and site-specific land suitability.{% else %}Survei tanah terperinci dan kesesuaian lahan spesifik lokasi.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Peatland Inventory &amp; Drainability Assessment{% else %}6. Inventarisasi Gambut &amp; Penilaian Drainabilitas{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Peat depth and distribution mapping, drainability assessment.{% else %}Pemetaan kedalaman dan sebaran gambut serta penilaian drainabilitas.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. Hydrology &amp; Water Quality Assessment{% else %}7. Penilaian Hidrologi &amp; Kualitas Air{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Watershed, surface water and lake water quality.{% else %}Daerah aliran sungai, air permukaan, dan kualitas air danau.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. Climate Risk &amp; Vulnerability Assessment{% else %}8. Penilaian Risiko &amp; Kerentanan Iklim{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Climate hazard and resilience analysis for development planning.{% else %}Analisis bahaya dan ketahanan iklim untuk perencanaan pembangunan.{% endif %}</p>
+          <div class="accordion-body px-6 md:px-7 pb-7 pt-2 border-t border-border-subtle">
+            <p class="text-sm text-on-surface-variant mb-5">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Generating field-based evidence on ecological, land and social conditions to inform sound decisions.{% else %}{% trans "Menghasilkan bukti berbasis lapangan mengenai kondisi ekologi, lahan, dan sosial untuk mendukung pengambilan keputusan yang tepat." %}{% endif %}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Biodiversity Assessment &amp; Monitoring{% else %}1. Penilaian &amp; Pemantauan Keanekaragaman Hayati{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Flora and fauna assessment, threatened species and monitoring design.{% else %}Penilaian flora dan fauna, spesies terancam punah, serta desain pemantauan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. High Conservation Value (HCV) Assessment{% else %}2. Penilaian Nilai Konservasi Tinggi (NKT / HCV){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Identification and mapping of HCV 1–6 with management and monitoring recommendations.{% else %}Identifikasi dan pemetaan NKT 1–6 beserta rekomendasi pengelolaan dan pemantauan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. High Carbon Stock Approach (HCSA) Assessment{% else %}3. Penilaian Pendekatan Stok Karbon Tinggi (HCSA){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Identification and mapping of high carbon stock area with management and monitoring recommendations.{% else %}Identifikasi dan pemetaan area stok karbon tinggi beserta rekomendasi pengelolaan dan pemantauan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Social Impact &amp; Livelihood Assessment{% else %}4. Penilaian Dampak Sosial &amp; Penghidupan{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Socio-economic baselines, land tenure and stakeholder mapping.{% else %}Data dasar sosial-ekonomi, penguasaan lahan, dan pemetaan pemangku kepentingan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Soil Survey &amp; Land Suitability Evaluation{% else %}5. Survei Tanah &amp; Evaluasi Kesesuaian Lahan{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Detailed soil surveys and site-specific land suitability.{% else %}Survei tanah terperinci dan kesesuaian lahan spesifik lokasi.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Peatland Inventory &amp; Drainability Assessment{% else %}6. Inventarisasi Gambut &amp; Penilaian Drainabilitas{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Peat depth and distribution mapping, drainability assessment.{% else %}Pemetaan kedalaman dan sebaran gambut serta penilaian drainabilitas.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. Hydrology &amp; Water Quality Assessment{% else %}7. Penilaian Hidrologi &amp; Kualitas Air{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Watershed, surface water and lake water quality.{% else %}Daerah aliran sungai, air permukaan, dan kualitas air danau.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. Climate Risk &amp; Vulnerability Assessment{% else %}8. Penilaian Risiko &amp; Kerentanan Iklim{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Climate hazard and resilience analysis for development planning.{% else %}Analisis bahaya dan ketahanan iklim untuk perencanaan pembangunan.{% endif %}</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- PILAR 2: CLIMATE -->
-        <div id="pillar-panel-climate" class="pillar-panel hidden">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-border-subtle">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Climate</span>
-              <h3 class="text-2xl font-bold text-on-surface mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Nature-Based Solutions &amp; Carbon Project Development and Support{% else %}{% trans "Solusi Berbasis Alam &amp; Pengembangan serta Dukungan Proyek Karbon" %}{% endif %}
-              </h3>
-              <p class="text-sm text-on-surface-variant mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Providing social, biodiversity and safeguard expertise across the carbon project cycle, from feasibility to monitoring.{% else %}{% trans "Menyediakan keahlian sosial, keanekaragaman hayati, dan pengaman di seluruh siklus proyek karbon, mulai dari studi kelayakan hingga pemantauan." %}{% endif %}
-              </p>
+        <!-- ACCORDION 2: CLIMATE -->
+        <div class="accordion-item bg-surface-white border border-border-subtle rounded-2xl overflow-hidden shadow-sm transition-all" data-accordion="climate">
+          <button type="button" onclick="toggleServiceAccordion('climate')" class="w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 cursor-pointer bg-transparent border-none hover:bg-emerald-50/40 transition-colors">
+            <div class="flex items-start md:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl">co2</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">Climate</span>
+                  <h3 class="text-lg md:text-xl font-bold text-on-surface">
+                    {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Nature-Based Solutions &amp; Carbon Project Development and Support{% else %}{% trans "Solusi Berbasis Alam &amp; Pengembangan serta Dukungan Proyek Karbon" %}{% endif %}
+                  </h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Social, biodiversity and safeguard expertise across the carbon project cycle{% else %}{% trans "Keahlian sosial, keanekaragaman hayati, dan pengaman di seluruh siklus proyek karbon" %}{% endif %}
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Carbon Project Development{% else %}1. Pengembangan Proyek Karbon{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Feasibility study, carbon, community, biodiversity, land tenure and risk aspects of carbon project.{% else %}Studi kelayakan serta aspek karbon, masyarakat, keanekaragaman hayati, tenurial lahan, dan risiko proyek karbon.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. Social &amp; Biodiversity Impact Assessment (CCB Standards){% else %}2. Penilaian Dampak Sosial &amp; Keanekaragaman Hayati (Standar CCB){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Community and biodiversity baseline, without-project scenarios, net impacts, mitigation and monitoring plans.{% else %}Data dasar sosial dan keanekaragaman hayati, skenario tanpa proyek, dampak bersih, serta rencana mitigasi dan pemantauan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. FPIC Facilitation &amp; Safeguards Review{% else %}3. Fasilitasi FPIC &amp; Tinjauan Pengaman (Safeguards){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}FPIC process design, consultation and documentation review.{% else %}Perancangan proses FPIC, konsultasi, dan tinjauan dokumentasi.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Community &amp; Biodiversity Monitoring Plan{% else %}4. Rencana Pemantauan Masyarakat &amp; Keanekaragaman Hayati{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Indicators, protocols and participatory monitoring.{% else %}Indikator, protokol, dan pemantauan partisipatif.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Stakeholder Engagement &amp; Benefit-Sharing Design{% else %}5. Keterlibatan Pemangku Kepentingan &amp; Desain Pembagian Manfaat{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Engagement plans, grievance mechanisms and benefit-sharing options.{% else %}Rencana keterlibatan, mekanisme pengaduan, dan opsi pembagian manfaat.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Carbon Strategy for Social Forestry{% else %}6. Strategi Karbon untuk Perhutanan Sosial{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon project opportunities and roadmaps for social forestry areas.{% else %}Peluang dan peta jalan proyek karbon untuk kawasan perhutanan sosial.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. REDD+ Program Design &amp; Exit Strategy{% else %}7. Desain Program REDD+ &amp; Strategi Keluar (Exit Strategy){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Program strategy, sustainability and handover planning.{% else %}Strategi program, keberlanjutan, dan perencanaan serah terima.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. E&amp;S Action Plan (ESAP) Monitoring &amp; Audit{% else %}8. Pemantauan &amp; Audit Rencana Aksi Lingkungan &amp; Sosial (ESAP){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}ESAP compliance review and field verification.{% else %}Tinjauan kepatuhan ESAP dan verifikasi lapangan.{% endif %}</p>
+            <span class="accordion-chevron material-symbols-outlined text-2xl text-on-surface-variant shrink-0 transition-transform duration-300">expand_more</span>
+          </button>
+
+          <div class="accordion-body hidden px-6 md:px-7 pb-7 pt-2 border-t border-border-subtle">
+            <p class="text-sm text-on-surface-variant mb-5">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Providing social, biodiversity and safeguard expertise across the carbon project cycle, from feasibility to monitoring.{% else %}{% trans "Menyediakan keahlian sosial, keanekaragaman hayati, dan pengaman di seluruh siklus proyek karbon, mulai dari studi kelayakan hingga pemantauan." %}{% endif %}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Carbon Project Development{% else %}1. Pengembangan Proyek Karbon{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Feasibility study, carbon, community, biodiversity, land tenure and risk aspects of carbon project.{% else %}Studi kelayakan serta aspek karbon, masyarakat, keanekaragaman hayati, tenurial lahan, dan risiko proyek karbon.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. Social &amp; Biodiversity Impact Assessment (CCB Standards){% else %}2. Penilaian Dampak Sosial &amp; Keanekaragaman Hayati (Standar CCB){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Community and biodiversity baseline, without-project scenarios, net impacts, mitigation and monitoring plans.{% else %}Data dasar sosial dan keanekaragaman hayati, skenario tanpa proyek, dampak bersih, serta rencana mitigasi dan pemantauan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. FPIC Facilitation &amp; Safeguards Review{% else %}3. Fasilitasi FPIC &amp; Tinjauan Pengaman (Safeguards){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}FPIC process design, consultation and documentation review.{% else %}Perancangan proses FPIC, konsultasi, dan tinjauan dokumentasi.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Community &amp; Biodiversity Monitoring Plan{% else %}4. Rencana Pemantauan Masyarakat &amp; Keanekaragaman Hayati{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Indicators, protocols and participatory monitoring.{% else %}Indikator, protokol, dan pemantauan partisipatif.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Stakeholder Engagement &amp; Benefit-Sharing Design{% else %}5. Keterlibatan Pemangku Kepentingan &amp; Desain Pembagian Manfaat{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Engagement plans, grievance mechanisms and benefit-sharing options.{% else %}Rencana keterlibatan, mekanisme pengaduan, dan opsi pembagian manfaat.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Carbon Strategy for Social Forestry{% else %}6. Strategi Karbon untuk Perhutanan Sosial{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Carbon project opportunities and roadmaps for social forestry areas.{% else %}Peluang dan peta jalan proyek karbon untuk kawasan perhutanan sosial.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. REDD+ Program Design &amp; Exit Strategy{% else %}7. Desain Program REDD+ &amp; Strategi Keluar (Exit Strategy){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Program strategy, sustainability and handover planning.{% else %}Strategi program, keberlanjutan, dan perencanaan serah terima.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. E&amp;S Action Plan (ESAP) Monitoring &amp; Audit{% else %}8. Pemantauan &amp; Audit Rencana Aksi Lingkungan &amp; Sosial (ESAP){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}ESAP compliance review and field verification.{% else %}Tinjauan kepatuhan ESAP dan verifikasi lapangan.{% endif %}</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- PILAR 3: PLAN -->
-        <div id="pillar-panel-plan" class="pillar-panel hidden">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-border-subtle">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Plan</span>
-              <h3 class="text-2xl font-bold text-on-surface mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental Planning &amp; Compliance{% else %}{% trans "Perencanaan &amp; Kepatuhan Lingkungan" %}{% endif %}
-              </h3>
-              <p class="text-sm text-on-surface-variant mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Translating assessment findings into management plans, permits and governance that meet national and international standards.{% else %}{% trans "Menerjemahkan temuan penilaian ke dalam rencana pengelolaan, perizinan, dan tata kelola yang memenuhi standar nasional dan internasional." %}{% endif %}
-              </p>
+        <!-- ACCORDION 3: PLAN -->
+        <div class="accordion-item bg-surface-white border border-border-subtle rounded-2xl overflow-hidden shadow-sm transition-all" data-accordion="plan">
+          <button type="button" onclick="toggleServiceAccordion('plan')" class="w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 cursor-pointer bg-transparent border-none hover:bg-emerald-50/40 transition-colors">
+            <div class="flex items-start md:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl">fact_check</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">Plan</span>
+                  <h3 class="text-lg md:text-xl font-bold text-on-surface">
+                    {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Environmental Planning &amp; Compliance{% else %}{% trans "Perencanaan &amp; Kepatuhan Lingkungan" %}{% endif %}
+                  </h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Management plans, permits and governance that meet national and international standards{% else %}{% trans "Rencana pengelolaan, perizinan, dan tata kelola yang memenuhi standar nasional dan internasional" %}{% endif %}
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Natural Resource &amp; Environmental Planning{% else %}1. Perencanaan Sumber Daya Alam &amp; Lingkungan{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Land use and resource management planning (forestry, mining, plantation).{% else %}Perencanaan tata guna lahan dan pengelolaan sumber daya (kehutanan, pertambangan, perkebunan).{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. National Permitting Support{% else %}2. Dukungan Perizinan Nasional{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Licensing support for forestry, mining and plantation concessions.{% else %}Dukungan perizinan untuk konsesi kehutanan, pertambangan, dan perkebunan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. Biodiversity Management Plan{% else %}3. Rencana Pengelolaan Keanekaragaman Hayati{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Action plans, targets and monitoring for biodiversity.{% else %}Rencana aksi, target, dan pemantauan keanekaragaman hayati.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Environmental Permitting (AMDAL, UKL-UPL){% else %}4. Perizinan Lingkungan (AMDAL, UKL-UPL){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Preparation of environmental approval documents.{% else %}Penyusunan dokumen persetujuan lingkungan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Remediation &amp; Compensation Plan{% else %}5. Rencana Remediasi &amp; Kompensasi{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Remediation design and compensation for conservation liabilities.{% else %}Desain remediasi dan kompensasi atas kewajiban konservasi.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Sustainability Standards Support (RSPO, ISPO){% else %}6. Dukungan Standar Keberlanjutan (RSPO, ISPO){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Gap analysis and technical documents for certification.{% else %}Analisis kesenjangan dan dokumen teknis untuk sertifikasi.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. ESG Implementation Support{% else %}7. Dukungan Implementasi ESG{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}ESG frameworks, indicators and reporting.{% else %}Kerangka kerja, indikator, dan pelaporan ESG.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. Biomass &amp; Residue Utilization Study{% else %}8. Studi Pemanfaatan Biomassa &amp; Residu{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Residue characterization and biomass energy feasibility.{% else %}Karakterisasi residu dan kelayakan energi biomassa.{% endif %}</p>
+            <span class="accordion-chevron material-symbols-outlined text-2xl text-on-surface-variant shrink-0 transition-transform duration-300">expand_more</span>
+          </button>
+
+          <div class="accordion-body hidden px-6 md:px-7 pb-7 pt-2 border-t border-border-subtle">
+            <p class="text-sm text-on-surface-variant mb-5">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Translating assessment findings into management plans, permits and governance that meet national and international standards.{% else %}{% trans "Menerjemahkan temuan penilaian ke dalam rencana pengelolaan, perizinan, dan tata kelola yang memenuhi standar nasional dan internasional." %}{% endif %}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Natural Resource &amp; Environmental Planning{% else %}1. Perencanaan Sumber Daya Alam &amp; Lingkungan{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Land use and resource management planning (forestry, mining, plantation).{% else %}Perencanaan tata guna lahan dan pengelolaan sumber daya (kehutanan, pertambangan, perkebunan).{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. National Permitting Support{% else %}2. Dukungan Perizinan Nasional{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Licensing support for forestry, mining and plantation concessions.{% else %}Dukungan perizinan untuk konsesi kehutanan, pertambangan, dan perkebunan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. Biodiversity Management Plan{% else %}3. Rencana Pengelolaan Keanekaragaman Hayati{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Action plans, targets and monitoring for biodiversity.{% else %}Rencana aksi, target, dan pemantauan keanekaragaman hayati.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Environmental Permitting (AMDAL, UKL-UPL){% else %}4. Perizinan Lingkungan (AMDAL, UKL-UPL){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Preparation of environmental approval documents.{% else %}Penyusunan dokumen persetujuan lingkungan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Remediation &amp; Compensation Plan{% else %}5. Rencana Remediasi &amp; Kompensasi{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Remediation design and compensation for conservation liabilities.{% else %}Desain remediasi dan kompensasi atas kewajiban konservasi.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Sustainability Standards Support (RSPO, ISPO){% else %}6. Dukungan Standar Keberlanjutan (RSPO, ISPO){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Gap analysis and technical documents for certification.{% else %}Analisis kesenjangan dan dokumen teknis untuk sertifikasi.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. ESG Implementation Support{% else %}7. Dukungan Implementasi ESG{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}ESG frameworks, indicators and reporting.{% else %}Kerangka kerja, indikator, dan pelaporan ESG.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}8. Biomass &amp; Residue Utilization Study{% else %}8. Studi Pemanfaatan Biomassa &amp; Residu{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Residue characterization and biomass energy feasibility.{% else %}Karakterisasi residu dan kelayakan energi biomassa.{% endif %}</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- PILAR 4: RESTORE -->
-        <div id="pillar-panel-restore" class="pillar-panel hidden">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-border-subtle">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Restore</span>
-              <h3 class="text-2xl font-bold text-on-surface mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Ecosystem Restoration &amp; Community Programs{% else %}{% trans "Restorasi Ekosistem &amp; Program Pemberdayaan Masyarakat" %}{% endif %}
-              </h3>
-              <p class="text-sm text-on-surface-variant mt-1">
-                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Implementing restoration and community programs on the ground, with communities as active partners.{% else %}{% trans "Melaksanakan program restorasi dan pemberdayaan di lapangan dengan melibatkan masyarakat sebagai mitra aktif." %}{% endif %}
-              </p>
+        <!-- ACCORDION 4: RESTORE -->
+        <div class="accordion-item bg-surface-white border border-border-subtle rounded-2xl overflow-hidden shadow-sm transition-all" data-accordion="restore">
+          <button type="button" onclick="toggleServiceAccordion('restore')" class="w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 cursor-pointer bg-transparent border-none hover:bg-emerald-50/40 transition-colors">
+            <div class="flex items-start md:items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl">park</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">Restore</span>
+                  <h3 class="text-lg md:text-xl font-bold text-on-surface">
+                    {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Ecosystem Restoration &amp; Community Programs{% else %}{% trans "Restorasi Ekosistem &amp; Program Pemberdayaan Masyarakat" %}{% endif %}
+                  </h3>
+                </div>
+                <p class="text-sm text-on-surface-variant">
+                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Restoration and community programs on the ground, with communities as partners{% else %}{% trans "Program restorasi dan kemasyarakatan di lapangan, dengan masyarakat sebagai mitra" %}{% endif %}
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Ecosystem Restoration{% else %}1. Restorasi Ekosistem{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Afforestation, Reforestation, and Revegetation (ARR), Rehabilitation, and Assisted Natural Regeneration (ANR) technical design, implementation and monitoring.{% else %}Desain teknis, implementasi, dan pemantauan ARR, Rehabilitasi, dan Regenerasi Alami Terbantu (ANR).{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. Drone Seeding for Degraded Land Rehabilitation{% else %}2. Penyemaian via Drone untuk Rehabilitasi Lahan Terdegradasi{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Aerial seeding design, implementation and monitoring.{% else %}Desain, implementasi, dan pemantauan penyemaian benih dari udara.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. Payment for Ecosystem Services (PES){% else %}3. Pembayaran Jasa Lingkungan (PES){% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}PES scheme design, implementation and monitoring.{% else %}Desain skema, implementasi, dan pemantauan jasa lingkungan.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Watershed &amp; Lake Ecosystem Restoration{% else %}4. Restorasi Ekosistem DAS &amp; Danau{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Integrated catchment and lake restoration programs.{% else %}Program restorasi daerah tangkapan air dan danau secara terpadu.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Community Empowerment &amp; Livelihood Development{% else %}5. Pemberdayaan Masyarakat &amp; Pengembangan Mata Pencaharian{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Developing sustainable livelihoods such as aquaculture and agroforestry with local communities.{% else %}Pengembangan mata pencaharian berkelanjutan seperti budidaya perikanan dan agroforestri bersama masyarakat lokal.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Institutional Strengthening{% else %}6. Penguatan Kelembagaan{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Strengthening governance and management of community groups, cooperatives and local institutions.{% else %}Penguatan tata kelola dan manajemen kelompok masyarakat, koperasi, dan lembaga lokal.{% endif %}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
-              <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. Training &amp; Capacity Building{% else %}7. Pelatihan &amp; Peningkatan Kapasitas{% endif %}</h4>
-              <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Building technical skills of communities and government staff in conservation, restoration and sustainable land management.{% else %}Meningkatkan keterampilan teknis masyarakat dan staf pemerintah dalam konservasi, restorasi, dan pengelolaan lahan berkelanjutan.{% endif %}</p>
+            <span class="accordion-chevron material-symbols-outlined text-2xl text-on-surface-variant shrink-0 transition-transform duration-300">expand_more</span>
+          </button>
+
+          <div class="accordion-body hidden px-6 md:px-7 pb-7 pt-2 border-t border-border-subtle">
+            <p class="text-sm text-on-surface-variant mb-5">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Implementing restoration and community programs on the ground, with communities as active partners.{% else %}{% trans "Melaksanakan program restorasi dan pemberdayaan di lapangan dengan melibatkan masyarakat sebagai mitra aktif." %}{% endif %}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Ecosystem Restoration{% else %}1. Restorasi Ekosistem{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Afforestation, Reforestation, and Revegetation (ARR), Rehabilitation, and Assisted Natural Regeneration (ANR) technical design, implementation and monitoring.{% else %}Desain teknis, implementasi, dan pemantauan ARR, Rehabilitasi, dan Regenerasi Alami Terbantu (ANR).{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}2. Drone Seeding for Degraded Land Rehabilitation{% else %}2. Penyemaian via Drone untuk Rehabilitasi Lahan Terdegradasi{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Aerial seeding design, implementation and monitoring.{% else %}Desain, implementasi, dan pemantauan penyemaian benih dari udara.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. Payment for Ecosystem Services (PES){% else %}3. Pembayaran Jasa Lingkungan (PES){% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}PES scheme design, implementation and monitoring.{% else %}Desain skema, implementasi, dan pemantauan jasa lingkungan.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Watershed &amp; Lake Ecosystem Restoration{% else %}4. Restorasi Ekosistem DAS &amp; Danau{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Integrated catchment and lake restoration programs.{% else %}Program restorasi daerah tangkapan air dan danau secara terpadu.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}5. Community Empowerment &amp; Livelihood Development{% else %}5. Pemberdayaan Masyarakat &amp; Pengembangan Mata Pencaharian{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Developing sustainable livelihoods such as aquaculture and agroforestry with local communities.{% else %}Pengembangan mata pencaharian berkelanjutan seperti budidaya perikanan dan agroforestri bersama masyarakat lokal.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}6. Institutional Strengthening{% else %}6. Penguatan Kelembagaan{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Strengthening governance and management of community groups, cooperatives and local institutions.{% else %}Penguatan tata kelola dan manajemen kelompok masyarakat, koperasi, dan lembaga lokal.{% endif %}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-surface border border-border-subtle/70">
+                <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}7. Training &amp; Capacity Building{% else %}7. Pelatihan &amp; Peningkatan Kapasitas{% endif %}</h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Building technical skills of communities and government staff in conservation, restoration and sustainable land management.{% else %}Meningkatkan keterampilan teknis masyarakat dan staf pemerintah dalam konservasi, restorasi, dan pengelolaan lahan berkelanjutan.{% endif %}</p>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -374,29 +361,31 @@
 
 {% block extra_js %}
 <script>
-  function selectServicePillar(pillar, shouldScroll) {
-    document.querySelectorAll('.pillar-panel').forEach(function(panel) {
-      panel.classList.add('hidden');
-    });
-    const activePanel = document.getElementById('pillar-panel-' + pillar);
-    if (activePanel) activePanel.classList.remove('hidden');
+  function toggleServiceAccordion(pillar) {
+    document.querySelectorAll('.accordion-item').forEach(function(item) {
+      const body = item.querySelector('.accordion-body');
+      const chevron = item.querySelector('.accordion-chevron');
+      const isTarget = item.dataset.accordion === pillar;
+      const isCurrentlyOpen = body && !body.classList.contains('hidden');
 
-    document.querySelectorAll('.pillar-card').forEach(function(card) {
-      if (card.dataset.pillarCard === pillar) {
-        card.classList.remove('border', 'border-border-subtle');
-        card.classList.add('border-2', 'border-primary');
+      if (isTarget && !isCurrentlyOpen) {
+        body.classList.remove('hidden');
+        item.classList.remove('border', 'border-border-subtle');
+        item.classList.add('border-2', 'border-primary');
+        if (chevron) {
+          chevron.classList.add('rotate-180', 'text-primary');
+          chevron.classList.remove('text-on-surface-variant');
+        }
       } else {
-        card.classList.remove('border-2', 'border-primary');
-        card.classList.add('border', 'border-border-subtle');
+        if (body) body.classList.add('hidden');
+        item.classList.remove('border-2', 'border-primary');
+        item.classList.add('border', 'border-border-subtle');
+        if (chevron) {
+          chevron.classList.remove('rotate-180', 'text-primary');
+          chevron.classList.add('text-on-surface-variant');
+        }
       }
     });
-
-    if (shouldScroll) {
-      const target = document.getElementById('pillar-details-section');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
