@@ -1,19 +1,19 @@
 {% extends "core/custom_admin/base.html" %}
 {% load static %}
 
-{% block title %}Data Kategori Proyek | Dashboard Admin{% endblock %}
+{% block title %}Data Kategori Layanan | Dashboard Admin{% endblock %}
 
 {% block admin_content %}
 <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-6">
   
   <div class="flex justify-between items-center border-b border-gray-100 pb-5">
     <div>
-      <h1 class="text-xl font-bold text-[#1e293b] tracking-tight">Kategori Proyek</h1>
-      <p class="text-xs text-gray-500 mt-1">Kelola master data kategori untuk pengelompokan pengalaman dan proyek.</p>
+      <h1 class="text-xl font-bold text-[#1e293b] tracking-tight">Kategori Layanan</h1>
+      <p class="text-xs text-gray-500 mt-1">Kelola master data layanan untuk pengelompokan pengalaman dan proyek.</p>
     </div>
     <div>
       <a href="{% url 'category_create' %}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl uppercase tracking-wider transition flex items-center gap-1 shadow-sm shadow-emerald-100" style="text-decoration: none;">
-        <span class="material-symbols-outlined text-sm">add</span> Tambah Kategori
+        <span class="material-symbols-outlined text-sm">add</span> Tambah Layanan
       </a>
     </div>
   </div>
