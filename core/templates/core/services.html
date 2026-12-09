@@ -42,7 +42,7 @@
           <button type="button" onclick="toggleServiceAccordion('pillar-{{ svc.id }}')" class="w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 cursor-pointer bg-transparent border-none hover:bg-emerald-50/40 transition-colors">
             <div class="flex items-start md:items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-2xl">{{ svc.icon|default:"eco" }}</span>
+                <span class="material-symbols-outlined text-2xl">{% if svc.icon %}{{ svc.icon }}{% elif forloop.counter == 1 %}search_insights{% elif forloop.counter == 2 %}co2{% elif forloop.counter == 3 %}assignment{% else %}forest{% endif %}</span>
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
