@@ -288,21 +288,40 @@
         <h3 class="text-xs font-bold text-center text-gray-500 uppercase tracking-widest px-margin-mobile">
           ── <span class="text-emerald-950 font-black">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}PRIVATE{% else %}SEKTOR{% endif %}</span> <span class="text-[#308935] font-semibold">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}SECTOR{% else %}SWASTA{% endif %}</span> ──
         </h3>
-        <div class="w-full overflow-x-auto hide-scrollbar interactive-scroll py-2 px-4 select-none" id="scroll-swasta">
-          <div class="flex gap-6 w-max">
+        <style>
+          @keyframes bphMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .bph-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: bphMarquee 35s linear infinite;
+          }
+          .bph-marquee-track:hover {
+            animation-play-state: paused;
+          }
+        </style>
+        <div class="w-full overflow-hidden py-2 select-none">
+          <div class="bph-marquee-track gap-6 px-4">
             {% for client in clients_swasta %}
-            <div class="bg-surface-white border border-border-subtle/70 rounded-xl px-6 h-20 w-64 flex items-center justify-center gap-4 shadow-sm group hover:border-[#308935]/40 transition-all duration-300 select-none shrink-0">
+            <div class="bg-surface-white border border-border-subtle/70 rounded-xl px-5 py-4 h-28 w-52 flex flex-col items-center justify-center text-center gap-2.5 shadow-sm group hover:border-[#308935]/40 transition-all duration-300 select-none shrink-0">
               {% if client.logo %}
-                <img src="{{ client.logo.url }}" alt="Logo {{ client.nama }}" class="h-10 w-12 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none">
+                <img src="{{ client.logo.url }}" alt="Logo {{ client.nama }}" class="h-10 w-24 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none">
               {% else %}
                 <span class="material-symbols-outlined text-2xl text-text-muted/60 group-hover:text-[#308935] transition-colors duration-300 pointer-events-none">corporate_fare</span>
               {% endif %}
-              <div class="flex flex-col text-left overflow-hidden pointer-events-none">
-                <span class="text-[9px] font-bold tracking-widest text-gray-400 group-hover:text-[#308935]/70 transition-colors uppercase leading-none">
-                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Private Sector{% else %}Sektor Swasta{% endif %}
-                </span>
-                <span class="text-xs font-black text-emerald-950 group-hover:text-[#308935] transition-colors uppercase tracking-wide mt-1 truncate">{{ client.nama }}</span>
-              </div>
+              <span class="text-xs font-black text-emerald-950 group-hover:text-[#308935] transition-colors uppercase tracking-wide truncate w-full pointer-events-none">{{ client.nama }}</span>
+            </div>
+            {% endfor %}
+            {% for client in clients_swasta %}
+            <div class="bg-surface-white border border-border-subtle/70 rounded-xl px-5 py-4 h-28 w-52 flex flex-col items-center justify-center text-center gap-2.5 shadow-sm group hover:border-[#308935]/40 transition-all duration-300 select-none shrink-0" aria-hidden="true">
+              {% if client.logo %}
+                <img src="{{ client.logo.url }}" alt="Logo {{ client.nama }}" class="h-10 w-24 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none">
+              {% else %}
+                <span class="material-symbols-outlined text-2xl text-text-muted/60 group-hover:text-[#308935] transition-colors duration-300 pointer-events-none">corporate_fare</span>
+              {% endif %}
+              <span class="text-xs font-black text-emerald-950 group-hover:text-[#308935] transition-colors uppercase tracking-wide truncate w-full pointer-events-none">{{ client.nama }}</span>
             </div>
             {% empty %}
             <p class="text-xs text-neutral-400 w-full text-center py-4">
@@ -321,18 +340,13 @@
         <div class="w-full overflow-x-auto hide-scrollbar interactive-scroll py-2 px-4 select-none" id="scroll-publik">
           <div class="flex gap-6 w-max">
             {% for client in clients_publik %}
-            <div class="bg-surface-white border border-border-subtle/70 rounded-xl px-6 h-20 w-64 flex items-center justify-center gap-4 shadow-sm group hover:border-[#308935]/40 transition-all duration-300 select-none shrink-0">
+            <div class="bg-surface-white border border-border-subtle/70 rounded-xl px-5 py-4 h-28 w-52 flex flex-col items-center justify-center text-center gap-2.5 shadow-sm group hover:border-[#308935]/40 transition-all duration-300 select-none shrink-0">
               {% if client.logo %}
-                <img src="{{ client.logo.url }}" alt="Logo {{ client.nama }}" class="h-10 w-12 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none">
+                <img src="{{ client.logo.url }}" alt="Logo {{ client.nama }}" class="h-10 w-24 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 pointer-events-none">
               {% else %}
                 <span class="material-symbols-outlined text-2xl text-text-muted/60 group-hover:text-[#308935] transition-colors duration-300 pointer-events-none">account_balance</span>
               {% endif %}
-              <div class="flex flex-col text-left overflow-hidden pointer-events-none">
-                <span class="text-[9px] font-bold tracking-widest text-gray-400 group-hover:text-[#308935]/70 transition-colors uppercase leading-none">
-                  {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Public Sector{% else %}Sektor Publik{% endif %}
-                </span>
-                <span class="text-xs font-black text-emerald-950 group-hover:text-[#308935] transition-colors uppercase tracking-wide mt-1 truncate">{{ client.nama }}</span>
-              </div>
+              <span class="text-xs font-black text-emerald-950 group-hover:text-[#308935] transition-colors uppercase tracking-wide truncate w-full pointer-events-none">{{ client.nama }}</span>
             </div>
             {% empty %}
             <p class="text-xs text-neutral-400 w-full text-center py-4">
