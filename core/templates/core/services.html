@@ -75,7 +75,7 @@
                 <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}3. High Carbon Stock Approach (HCSA) Assessment{% else %}3. Penilaian Pendekatan Stok Karbon Tinggi (HCSA){% endif %}</h4>
                 <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Identification and mapping of high carbon stock area with management and monitoring recommendations.{% else %}Identifikasi dan pemetaan area stok karbon tinggi beserta rekomendasi pengelolaan dan pemantauan.{% endif %}</p>
               </a>
-              <a href="{% url 'subservice-detail' 'biodiversity-assessment-monitoring' %}" class="block p-4 rounded-xl bg-surface border border-border-subtle/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+              <a href="{% url 'subservice-detail' 'social-impact-livelihood-assessment' %}" class="block p-4 rounded-xl bg-surface border border-border-subtle/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
                 <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}4. Social Impact &amp; Livelihood Assessment{% else %}4. Penilaian Dampak Sosial &amp; Penghidupan{% endif %}</h4>
                 <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Socio-economic baselines, land tenure and stakeholder mapping.{% else %}Data dasar sosial-ekonomi, penguasaan lahan, dan pemetaan pemangku kepentingan.{% endif %}</p>
               </a>
