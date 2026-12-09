@@ -67,7 +67,7 @@
                     <h4 class="text-base font-bold text-emerald-800 mb-4 text-left">Author:</h4>
                     <div class="flex flex-col items-center justify-center text-center">
                         {% if article.author_profile and article.author_profile.foto_profil %}
-                            <img src="{{ article.author_profile.foto_profil.url }}" alt="{{ article.author }}" class="w-20 h-20 rounded-full object-cover border-2 border-emerald-500 shadow-sm mb-2.5">
+                            <img src="{{ article.author_profile.foto_profil.url }}" alt="{{ article.author }}" class="w-28 h-28 rounded-full object-cover border-2 border-emerald-500 shadow-sm mb-2.5">
                         {% else %}
                             <div class="w-20 h-20 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-xl shadow-sm mb-2.5 border-2 border-emerald-500">
                                 {{ article.author|slice:":2"|upper }}
