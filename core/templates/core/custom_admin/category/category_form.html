@@ -5,6 +5,9 @@
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof setupBphQuill === 'function') {
+      setupBphQuill('#quill-editor-short-description', 'short_description', {
+        uploadUrl: '{% url "quill_image_upload" %}'
+      });
       setupBphQuill('#quill-editor-description', 'description', {
         uploadUrl: '{% url "quill_image_upload" %}'
       });
@@ -83,9 +86,8 @@
 
       <div class="flex flex-col gap-2 mb-5">
         <label class="text-sm font-bold text-neutral-700">Deskripsi Singkat</label>
-        <div class="django-input-wrapper">
-          {{ form.short_description }}
-        </div>
+        <div class="hidden">{{ form.short_description }}</div>
+        <div id="quill-editor-short-description" style="height: 180px;"></div>
         <p class="text-[11px] text-neutral-400">Muncul di kartu layanan pada halaman Layanan Kami.</p>
       </div>
 
@@ -170,6 +172,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof setupBphQuill === 'function') {
+      setupBphQuill('#quill-editor-short-description', 'short_description', {
+        uploadUrl: '{% url "quill_image_upload" %}'
+      });
       setupBphQuill('#quill-editor-description', 'description', {
         uploadUrl: '{% url "quill_image_upload" %}'
       });
