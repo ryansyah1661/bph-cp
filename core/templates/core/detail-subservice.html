@@ -29,7 +29,7 @@
       </h1>
     </div>
 
-    <!-- Main Grid: Content + Sidebar Proyek Terkait -->
+    <!-- Main Grid: Left (Deskripsi Lengkap + Proyek Terkait) | Right Sidebar (Accordion Pilar & Layanan) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <!-- Left / Main Column -->
       <div class="lg:col-span-2 space-y-6">
@@ -37,9 +37,11 @@
           <h2 class="text-lg font-bold text-on-surface mb-3">
             {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Service Overview{% else %}Ringkasan Layanan{% endif %}
           </h2>
-          <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">
-            {% if pillar %}
-              {{ pillar.approach }}
+          <div class="text-on-surface-variant leading-relaxed text-sm md:text-base prose max-w-none">
+            {% if category.description %}
+              {{ category.description|safe }}
+            {% elif pillar and pillar.approach %}
+              {{ pillar.approach|safe }}
             {% else %}
               {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
                 Specialized environmental and social advisory service delivered by Bhumi Pasa Hijau.
@@ -47,68 +49,80 @@
                 Layanan konsultansi lingkungan dan sosial oleh Bhumi Pasa Hijau.
               {% endif %}
             {% endif %}
-          </p>
+          </div>
         </div>
 
-        {% if sibling_categories %}
+        <!-- Proyek Terkait (di bawah Deskripsi Lengkap) -->
         <div class="bg-white rounded-2xl border border-outline-variant/20 p-6 md:p-8 shadow-sm">
-          <h2 class="text-lg font-bold text-on-surface mb-4">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Other Services in This Pillar{% else %}Layanan Lain dalam Pilar Ini{% endif %}
-          </h2>
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant/15">
+            <h2 class="text-lg font-bold text-on-surface">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Related Projects{% else %}Proyek Terkait{% endif %}
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              {{ related_projects|length }}
+            </span>
+          </div>
+
+          {% if related_projects %}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {% for sub in sibling_categories %}
-            <a href="{% url 'subservice-detail' sub.slug %}" class="flex items-center justify-between p-3.5 rounded-xl border {% if sub.id == category.id %}border-emerald-500 bg-emerald-50 text-emerald-900 font-bold{% else %}border-outline-variant/20 hover:border-emerald-300 hover:bg-emerald-50/40 text-on-surface{% endif %} text-sm transition">
-              <span>{{ sub.name }}</span>
-              <span class="material-symbols-outlined text-base text-emerald-600">arrow_forward</span>
+            {% for proj in related_projects %}
+            <a href="{% url 'detail-experience' proj.slug_ind %}" class="block p-4 rounded-xl border border-outline-variant/15 hover:border-emerald-400 hover:bg-emerald-50/40 transition group">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">{{ proj.tahun }}</span>
+                <span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-emerald-600 transition">open_in_new</span>
+              </div>
+              <h4 class="text-sm font-bold text-on-surface group-hover:text-emerald-800 line-clamp-2">
+                {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}{{ proj.name_en|default:proj.name_ind }}{% else %}{{ proj.name_ind }}{% endif %}
+              </h4>
+              {% if proj.client %}
+              <p class="text-xs text-on-surface-variant mt-1">{{ proj.client.nama }}</p>
+              {% endif %}
             </a>
             {% endfor %}
           </div>
+          {% else %}
+          <div class="text-center py-8 px-4 rounded-xl bg-surface-container-low">
+            <span class="material-symbols-outlined text-3xl text-gray-300 mb-2">folder_open</span>
+            <p class="text-xs text-on-surface-variant">
+              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
+                No projects linked to this service yet.
+              {% else %}
+                Belum ada proyek yang ditautkan ke layanan ini.
+              {% endif %}
+            </p>
+          </div>
+          {% endif %}
         </div>
-        {% endif %}
       </div>
 
-      <!-- Right Sidebar: Proyek Terkait -->
-      <aside class="bg-white rounded-2xl border border-outline-variant/20 p-6 shadow-sm sticky top-28">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant/15">
-          <h3 class="text-base font-extrabold text-on-surface">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Related Projects{% else %}Proyek Terkait{% endif %}
-          </h3>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-            {{ related_projects|length }}
-          </span>
-        </div>
+      <!-- Right Sidebar: Accordion Pilar & Layanan -->
+      <aside class="bg-white rounded-2xl border border-outline-variant/20 p-5 shadow-sm sticky top-28 space-y-3">
+        <h3 class="text-base font-extrabold text-on-surface pb-2 border-b border-outline-variant/15">
+          {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Other Services{% else %}Layanan Lainnya{% endif %}
+        </h3>
 
-        {% if related_projects %}
-        <div class="space-y-3">
-          {% for proj in related_projects %}
-          <a href="{% url 'detail-experience' proj.slug_ind %}" class="block p-3.5 rounded-xl border border-outline-variant/15 hover:border-emerald-400 hover:bg-emerald-50/40 transition group">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">{{ proj.tahun }}</span>
-              <span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-emerald-600 transition">open_in_new</span>
+        <div class="space-y-2">
+          {% for p in all_pillars %}
+          {% if p.categories.all %}
+          <details class="group rounded-xl border border-outline-variant/20 overflow-hidden" {% if pillar and p.id == pillar.id %}open{% endif %}>
+            <summary class="flex items-center justify-between px-3.5 py-2.5 bg-surface-container-low hover:bg-emerald-50/50 cursor-pointer list-none text-xs font-bold text-on-surface transition">
+              <span class="truncate pr-2">{{ p.title }}</span>
+              <span class="material-symbols-outlined text-base text-gray-400 group-open:rotate-180 transition-transform flex-shrink-0">expand_more</span>
+            </summary>
+            <div class="p-2 space-y-1 bg-white border-t border-outline-variant/10">
+              {% for sub in p.categories.all %}
+              <a href="{% url 'subservice-detail' sub.slug %}" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs transition {% if sub.id == category.id %}bg-emerald-50 text-emerald-800 font-bold{% else %}text-on-surface-variant hover:bg-emerald-50/40 hover:text-emerald-700{% endif %}">
+                <span class="truncate pr-2">{{ sub.name }}</span>
+                <span class="material-symbols-outlined text-sm flex-shrink-0">chevron_right</span>
+              </a>
+              {% endfor %}
             </div>
-            <h4 class="text-sm font-bold text-on-surface group-hover:text-emerald-800 line-clamp-2">
-              {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}{{ proj.name_en|default:proj.name_ind }}{% else %}{{ proj.name_ind }}{% endif %}
-            </h4>
-            {% if proj.client %}
-            <p class="text-xs text-on-surface-variant mt-1">{{ proj.client.nama }}</p>
-            {% endif %}
-          </a>
+          </details>
+          {% endif %}
           {% endfor %}
         </div>
-        {% else %}
-        <div class="text-center py-8 px-4 rounded-xl bg-surface-container-low">
-          <span class="material-symbols-outlined text-3xl text-gray-300 mb-2">folder_open</span>
-          <p class="text-xs text-on-surface-variant">
-            {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}
-              No projects linked to this service yet.
-            {% else %}
-              Belum ada proyek yang ditautkan ke layanan ini.
-            {% endif %}
-          </p>
-        </div>
-        {% endif %}
 
-        <div class="mt-5 pt-4 border-t border-outline-variant/15">
+        <div class="pt-3 border-t border-outline-variant/15">
           <a href="{% url 'services' %}" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
             <span class="material-symbols-outlined text-sm">arrow_back</span>
             <span>{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Back to All Services{% else %}Kembali ke Semua Layanan{% endif %}</span>

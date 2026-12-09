@@ -119,6 +119,8 @@ def convert_image_to_webp(image_field, target_folder='articles', quality=85, max
 class Category(models.Model):
     name = models.CharField(max_length=100, verbose_name="Nama Kategori")
     slug = models.SlugField(max_length=200, unique=True, blank=True)
+    short_description = models.TextField(blank=True, verbose_name="Deskripsi Singkat")
+    description = models.TextField(blank=True, verbose_name="Deskripsi Lengkap")
 
     class Meta:
         verbose_name_plural = "Kategori"

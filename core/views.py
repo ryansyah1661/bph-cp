@@ -259,13 +259,13 @@ def subservice_detail_view(request, slug):
     related_projects = Project.objects.filter(
         categories=category
     ).select_related('client', 'service_portfolio').prefetch_related('locations').distinct().order_by('-tahun', '-id')
-    sibling_categories = pillar.categories.all().order_by('id') if pillar else Category.objects.none()
+    all_pillars = Service.objects.prefetch_related('categories').all().order_by('id')
 
     return render(request, 'core/detail-subservice.html', {
         'category': category,
         'pillar': pillar,
         'related_projects': related_projects,
-        'sibling_categories': sibling_categories,
+        'all_pillars': all_pillars,
     })
 
 def detail_story_view(request, slug):
@@ -1114,7 +1114,7 @@ class CategoryListView(AdminRequiredMixin, ListView):
 class CategoryCreateView(AdminRequiredMixin, CreateView):
     model = Category
     template_name = 'core/custom_admin/category/category_form.html'
-    fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en']
+    fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en', 'short_description', 'description']
     success_url = reverse_lazy('category_list')
 
     def get_context_data(self, **kwargs):
@@ -1136,7 +1136,7 @@ class CategoryCreateView(AdminRequiredMixin, CreateView):
 class CategoryUpdateView(AdminRequiredMixin, UpdateView):
     model = Category
     template_name = 'core/custom_admin/category/category_form.html'
-    fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en']
+    fields = ['name_ind', 'name_en', 'slug_ind', 'slug_en', 'short_description', 'description']
     success_url = reverse_lazy('category_list')
 
     def get_context_data(self, **kwargs):
