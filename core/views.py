@@ -253,7 +253,8 @@ def detail_services_view(request, slug):
 
 
 def subservice_detail_view(request, slug):
-    category = get_object_or_404(Category, slug=slug)
+    query_condition = Q(slug_ind=slug) | Q(slug_en=slug) if hasattr(Category, 'slug_en') else Q(slug=slug)
+    category = get_object_or_404(Category, query_condition)
     pillar = category.services.first()
     related_projects = Project.objects.filter(
         categories=category

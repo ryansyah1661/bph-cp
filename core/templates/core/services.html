@@ -63,7 +63,7 @@
               {% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Generating field-based evidence on ecological, land and social conditions to inform sound decisions.{% else %}{% trans "Menghasilkan bukti berbasis lapangan mengenai kondisi ekologi, lahan, dan sosial untuk mendukung pengambilan keputusan yang tepat." %}{% endif %}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <a href="{% url 'subservice-detail' 'biodiversity-assessment-baseline-survey' %}" class="block p-4 rounded-xl bg-surface border border-border-subtle/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+              <a href="{% url 'subservice-detail' 'biodiversity-assessment-monitoring' %}" class="block p-4 rounded-xl bg-surface border border-border-subtle/70 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
                 <h4 class="font-bold text-on-surface text-sm mb-1">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}1. Biodiversity Assessment &amp; Monitoring{% else %}1. Penilaian &amp; Pemantauan Keanekaragaman Hayati{% endif %}</h4>
                 <p class="text-xs text-on-surface-variant leading-relaxed">{% if LANGUAGE_CODE == 'en' or request.GET.lang == 'en' %}Flora and fauna assessment, threatened species and monitoring design.{% else %}Penilaian flora dan fauna, spesies terancam punah, serta desain pemantauan.{% endif %}</p>
               </a>
